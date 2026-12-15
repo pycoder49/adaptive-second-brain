@@ -1,5 +1,5 @@
-sqlalchemy
-psycopg2
+sqlalchemy>=2.1,<2.2
+psycopg[binary]
 pgvector
 
 alembic
@@ -14,9 +14,6 @@ python-multipart
 aiofiles
 
 boto3
+pdfplumber
 
-langchain
-langchain-community
-langchain-openai
-chromadb
-
+langchain-text-splitters

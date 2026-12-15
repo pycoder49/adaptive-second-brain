@@ -1,7 +1,8 @@
 # services for authentication
 # calls on the db_access layer to fetch information from the database
 from sqlalchemy.orm import Session
-from jose import JWTError, jwt
+from jwt import InvalidTokenError
+import jwt
 import datetime
 import logging
 
@@ -163,7 +164,7 @@ def verify_access_token(token: str) -> dict:
             "user_id": user_id,
             "email": email,
         }
-    except JWTError:
+    except InvalidTokenError:
         logger.error("JWT verification failed")
         raise InvalidCredentialsException()
     

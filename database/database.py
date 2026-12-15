@@ -13,6 +13,7 @@ url = URL.create(
     host=settings.DB_HOST,
     port=settings.DB_PORT,
     database=settings.DB_NAME,
+    query={"sslmode": "require"},
 )
 
 engine = create_engine(url)

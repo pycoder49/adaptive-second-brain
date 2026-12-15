@@ -1,5 +1,5 @@
 from pydantic_settings import BaseSettings
-from typing import Optional
+from typing import Optional, Literal
 
 
 class Settings(BaseSettings):
@@ -16,8 +16,8 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int
 
     # RAG settings
-    # Options: "placeholder" | "dev" | "production"
-    RAG_IMPLEMENTATION: str
+    # Options: "dev" | "production"
+    RAG_IMPLEMENTATION: Literal["dev", "production"]
 
     # R2 storage settings
     ACCOUNT_KEY_ID: str

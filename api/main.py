@@ -33,7 +33,8 @@ logging.basicConfig(
 async def lifespan(app: FastAPI):
     # startup code
     print("Starting up...")
-    Base.metadata.create_all(bind=engine)   # create tables if they don't exist
+    # archiving the line below since only alembic should handle schema changes
+    # Base.metadata.create_all(bind=engine)   # create tables if they don't exist
     yield
 
     # shutdown code
