@@ -1,5 +1,4 @@
 from sqlalchemy.orm import Session
-from typing import List
 import logging
 
 from database.db_access import document_access
@@ -7,7 +6,6 @@ from core.entities import document_entity
 
 from config.settings import settings
 from config.r2_client import s3_client
-
 
 
 logger = logging.getLogger(__name__)
@@ -47,11 +45,15 @@ def upload_document(document: document_entity.DocumentUpload, db: Session) -> di
         content_type=document.content_type,
         r2_key=r2_key
     )
-    result = document_access.save_document_metadata(document_meta_data, db)
+
+    result: document_entity.DocumentRetrieve
+    result = document_access.save_document_metadata(document_meta_data, db)    
 
     return {
+        "document_id": result.id,
         "user_id": result.user_id,
         "file_name": result.file_name,
         "file_size": result.file_size,
         "content_type": result.content_type,
+        "r2_key": result.r2_key,
     }

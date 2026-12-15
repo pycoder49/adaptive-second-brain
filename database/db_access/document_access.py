@@ -34,7 +34,7 @@ def save_document_metadata(
         file_size=file_meta_data.file_size,
         content_type=file_meta_data.content_type,
         r2_key=file_meta_data.r2_key,
-        processing_status=models.ProcessingStatus.PROCESSING
+        processing_status=models.ProcessingStatus.PENDING
     )
 
     # adding the new document record to the database

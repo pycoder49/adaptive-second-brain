@@ -1,11 +1,16 @@
 from fastapi import (
-    APIRouter, HTTPException, Depends, Response, status, Body, UploadFile, File
+    APIRouter, 
+    HTTPException, 
+    Depends, status, Body, 
+    UploadFile, 
+    File,
+    BackgroundTasks,
 )
 from sqlalchemy.orm import Session
 from typing import List
 
 from ..schemas import document_schemas
-from core.services import document_services
+from core.services import document_services, processing_services
 from core.entities import document_entity
 from database.database import get_db
 from api.routes.auth import get_current_user
@@ -36,6 +41,7 @@ Endpoints for document management
 
 @router.post("/upload", status_code=status.HTTP_201_CREATED)
 async def upload_document(
+    background_tasks: BackgroundTasks,
     file: UploadFile = File(...),
     user: dict = Depends(get_current_user),
     db: Session = Depends(get_db)
@@ -70,6 +76,19 @@ async def upload_document(
     # uploading file to R2
     # meta data is returned if upload is successful, otherwise an exception is raised
     file_meta_data = document_services.upload_document(doc_upload, db)
+
+    # triggering text extraction asynchronously after successful upload and metadata save
+    # via the upload_document function, we already have the r2_key needed to refer to the uploaded doc
+    doc_data = {
+        "document_id": file_meta_data["document_id"],
+        "r2_key": file_meta_data["r2_key"],
+    }
+    background_tasks.add_task(
+        processing_services.vectorize_document,
+        doc_data,
+        user["id"],
+        db
+    )
 
     # convert it to a schema and return
     document_schema = document_schemas.DocumentCreate(

@@ -5,6 +5,9 @@ A full-stack intelligent knowledge management platform that lets you chat with y
 ## Planning:
 Done on this google doc: https://docs.google.com/document/d/1fSG7LxXG498K0HGJsts1rKcrZRbEhe30KTweYEudFBA/edit?usp=sharing
 
+## Project Status
+**[`context.md`](context.md)** is the living progress log — what's built, what's in progress, what's next, and a session-by-session record of how the project got here. Start there to see the current state of the codebase rather than the planned scope described below.
+
 ## Overview
 
 This project goes beyond simple document search by tracking how you engage with your knowledge base and surfacing your most-referenced topics on a personalized dashboard. It's designed for students, researchers, and knowledge workers who want to make their documents searchable and conversational.
@@ -60,7 +63,8 @@ second-brain/
 ├── database/         # SQLAlchemy models and migrations
 ├── config/           # YAML configs for tunable parameters
 ├── frontend/         # Streamlit UI
-└── tests/            # Unit tests and evaluation framework
+├── tests/            # Unit tests and evaluation framework
+└── context.md        # Living progress log — current state + session history
 ```
 
 ## Getting Started
