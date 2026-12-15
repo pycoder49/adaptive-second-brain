@@ -5,7 +5,7 @@ import logging
 from database.db_access import chat_access
 from core.entities import chat_entity
 from core.entities.chat_entity import Role
-from core.RAG.rag_factory import get_rag_engine
+from core.rag.rag_factory import get_rag_engine
 
 
 logger = logging.getLogger(__name__)

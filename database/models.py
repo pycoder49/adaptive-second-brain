@@ -27,6 +27,7 @@ class User(Base):
     # relationships
     documents = relationship("Document", back_populates="owner")
     query_logs = relationship("QueryLog", back_populates="user")
+    chunks = relationship("Chunk", back_populates="user")
 
 
 class Document(Base):
@@ -55,12 +56,14 @@ class Chunk(Base):
     __tablename__ = "chunks"
 
     id = Column(Integer, primary_key=True, nullable=False)
+    user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
     document_id = Column(Integer, ForeignKey("documents.id", ondelete="CASCADE"), nullable=False)
     content = Column(String, nullable=False)
-    embedding = Column(Vector)
+    embedding = Column(Vector(1536))
 
     # relationships
     document = relationship("Document", back_populates="chunks")
+    user = relationship("User", back_populates="chunks")
 
 
 class Chat(Base):

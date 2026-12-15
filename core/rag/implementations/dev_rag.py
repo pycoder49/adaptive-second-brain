@@ -2,7 +2,7 @@
 Development RAG implementation — Aryan's personal RAG pipeline.
 Set RAG_IMPLEMENTATION=dev in your .env to use this.
 """
-from core.RAG.rag_interface import RAGInterface
+from core.rag.rag_interface import RAGInterface
 
 
 class DevRAG(RAGInterface):

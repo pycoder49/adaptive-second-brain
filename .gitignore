@@ -206,6 +206,7 @@ cython_debug/
 .claudeignore
 docs/
 CLAUDE.md
+TODO.md
 
 # Marimo
 marimo/_static/
@@ -218,3 +219,4 @@ Logs/
 
 # Other
 database/pgConnect.json
+learning/
